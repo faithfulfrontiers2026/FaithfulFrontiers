@@ -13,7 +13,7 @@
 </head>
 <body>
   <div class="noise"></div>
-  <header class="site-header">
+  <header class="site-header auth-header">
     <a class="brand" href="#top" aria-label="Faithful Frontiers home">
       <img src="faithful-frontiers-logo.png" alt="Faithful Frontiers logo" />
     </a>
@@ -27,6 +27,12 @@
     <div class="nav-actions">
       <button class="ghost-btn" data-open-demo>View demo</button>
       <a class="primary-btn small" href="#planner">Plan a journey</a>
+      <div class="auth-actions">
+        <button type="button" class="account-btn" id="account-sign-in">Sign in / Create account</button>
+        <span id="account-user" aria-live="polite" hidden></span>
+        <button type="button" class="account-btn" id="account-sign-out" hidden>Sign out</button>
+        <span id="account-error" role="status" hidden></span>
+      </div>
     </div>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
   </header>
@@ -226,5 +232,6 @@
   </dialog>
 
   <script src="script.js"></script>
+  <script src="auth.js"></script>
 </body>
 </html>
