@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - feature/FF-035-SAST
+      - FF-035-sast
 
 permissions:
   contents: read
