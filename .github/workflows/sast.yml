@@ -1,0 +1,41 @@
+
+name: Static Security Scanning
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/FF-035-SAST
+
+permissions:
+  contents: read
+
+jobs:
+  sast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    container:
+      image: semgrep/semgrep
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Run security scan
+        run: |
+          semgrep scan \
+            --config p/security-audit \
+            --config p/owasp-top-ten \
+            --metrics=off \
+            --json \
+            --output semgrep-results.json \
+            --error
+
+      - name: Upload scan results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sast-results
+          path: semgrep-results.json
+          retention-days: 7
