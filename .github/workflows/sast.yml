@@ -5,7 +5,10 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - FF-035-sast
+      - FF-035-SAST
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
