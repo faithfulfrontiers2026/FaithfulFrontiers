@@ -1,0 +1,50 @@
+
+name: Dependency Vulnerability Scanning
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - FF-036-SCA
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  sca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Retire.js
+        run: npm install -g retire@6.1.2
+
+      - name: Run dependency vulnerability scan
+        run: |
+          retire \
+            --path . \
+            --verbose \
+            --severity high \
+            --outputformat json \
+            --outputpath retire-results.json
+
+      - name: Upload dependency scan results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sca-results
+          path: retire-results.json
+          retention-days: 7
